@@ -1,0 +1,31 @@
+# What you can change without touching the code
+diagnosis:
+  days: 182          # length of each half: this one against the one before
+  fell: 0.2          # sales are down when they drop by at least this share
+  one_product: 0.5   # one product is to blame when it explains at least this share of the drop
+  min_orders: 30     # do not judge a shop with fewer orders than this in the first half
+  min_products: 5
+
+visits:
+  recent_days: 28    # the last four weeks...
+  usual_days: 84     # ...against the twelve weeks before them
+  horizon_days: 56   # what happens in the next eight weeks
+  bad: 0.5           # a client is in trouble when it then sells half its usual amount or less
+  share: 0.1         # time to visit one client in ten
+  min_lines: 20
+
+# The standard steps for each finding. These are my suggestions, not tested results: change them to match your firm.
+plans:
+  one:
+    - {step: "Check whether {product} is out of stock, priced above rivals or badly shown", owner: Consultant, days: 2, measure: "Cause written down"}
+    - {step: "Fix that one cause for {product}", owner: Owner, days: 7, measure: "Weekly sales of {product}"}
+    - {step: "Choose a second product to grow, so one product is not the whole business", owner: Owner and consultant, days: 21, measure: "Share of sales from the best seller"}
+  shelf:
+    - {step: "Call 10 past customers and ask why they stopped buying", owner: Consultant, days: 3, measure: "Top three reasons"}
+    - {step: "Compare orders by channel, to see where customers went missing", owner: Consultant, days: 5, measure: "Orders per week by channel"}
+    - {step: "Run one offer to bring past customers back", owner: Owner, days: 14, measure: "Orders per week"}
+  price:
+    - {step: "Check discounts and the mix of products in each order", owner: Consultant, days: 3, measure: "Sales per order"}
+    - {step: "Set a limit on discounts and offer one add-on with each order", owner: Owner, days: 14, measure: "Sales per order"}
+  steady:
+    - {step: "No drop to fix. Review again next month", owner: Consultant, days: 28, measure: "Sales in the last four weeks"}
