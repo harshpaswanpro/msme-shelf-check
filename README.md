@@ -1,5 +1,7 @@
 # Shelf Check: one jar, or the whole shelf?
 
+> **Is one product to blame, or the whole shop?** Usually the whole shop: 102 of 150 falling shops lost sales across their products.
+
 **A small shop's sales fell by half. Is one product to blame, or is everything selling less?** The answer decides what you do on Monday. This project checks it on real shops, then turns it into a review a consultant can use with a client every week.
 
 **[Find the jar to blame](https://harshpaswanpro.github.io/msme-shelf-check/)** (works on a phone too)
@@ -93,3 +95,5 @@ pytest -q
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), CC BY-NC-SA 4.0. See [data/README.md](data/README.md) for what I kept and changed.
 
 This is an independent student project, built with AI assistance. It is not connected with Olist or any other company.
+
+**[See all my projects](https://harshpaswanpro.github.io/)** in one room.
