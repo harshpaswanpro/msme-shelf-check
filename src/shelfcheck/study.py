@@ -107,7 +107,7 @@ def shelves(shops: dict[str, list[Line]], found: list[dict], cfg: dict, end: int
             for t in range(end - n, end + 1, 7):
                 sold, _ = totals(shops[r["shop"]], t - n, t)
                 rest = sum(sold.values()) - sum(sold.get(p, 0) for p in names if p)
-                weeks.append([round(sold.get(p, 0)) if p else round(rest) for p in names])
+                weeks.append([round(round(sold.get(p, 0) if p else rest, 2)) for p in names])  # to 2 places first, so a half rounds the same on every Python
             order = list(range(len(names)))
             random.Random(r["shop"]).shuffle(order)
             out.append({"shop": r["shop"], "finding": kind, "change": r["change"], "worst_share": r["worst_share"], "orders": r["orders"], "worst": [names[i] for i in order].index(r["worst"]) if r["worst"] in names else None,
