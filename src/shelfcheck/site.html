@@ -151,7 +151,7 @@ function buffers(w,h){if(B)for(const b of Object.values(B)){gl.deleteTexture(b.t
 const EMPTY=gl.createVertexArray();function pass(P,to,tx,z){gl.useProgram(P.p);gl.bindFramebuffer(gl.FRAMEBUFFER,to?to.f:null);gl.viewport(0,0,to?to.w:cv.width,to?to.h:cv.height);tx.forEach((t,i)=>{gl.uniform1i(P.u("abc"[i]),i);gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t)});gl.uniform4f(P.u("z"),...z);gl.bindVertexArray(EMPTY);gl.drawArrays(gl.TRIANGLES,0,3)}
 /* ---------- the camera ---------- */
 const FOV=.5,cam={x:0,y:0,z:0,yaw:0,pit:0,d:0,o:0},from={},to={};let ct=1,cl=1,mouse=[0,0],soft=[0,0],still=0,VP=null,sc=1,time=0,last=0,anim=null,dirty=1;
-function shot(b){const asp=innerWidth/innerHeight,W=$("#words"),text=lim((W.offsetTop+W.offsetHeight+14)/innerHeight,.2,.62),t=Math.tan(FOV/2),fit=(w,h)=>Math.max(h/(2*t*(1-text)),w/(2*t*asp*.985)),T=tall(),S=(x,y,w,h,m={})=>({x,y,z:4,yaw:0,pit:T?.05:.085,d:fit(w,h),o:-text,...m});
+function shot(b){const ih=innerHeight||720,asp=(innerWidth||1280)/ih,W=$("#words"),text=lim((W.offsetTop+W.offsetHeight+14)/ih,.2,.62),t=Math.tan(FOV/2),fit=(w,h)=>Math.max(h/(2*t*(1-text)),w/(2*t*asp*.985)),T=tall(),S=(x,y,w,h,m={})=>({x,y,z:4,yaw:0,pit:T?.05:.085,d:fit(w,h),o:-text,...m});
  if(b===0)return T?S(0,19.8,49,55):S(-11.4,6.2,58,26.5,{yaw:-.16,pit:.10});if(b<4)return T?S(0,19.8,49,55):S(0,6,95,25.5);if(b===4)return T?S(HX,18,50,52):S(HX,5.2,98,23.5);return T?S(HX*2,14.6,26,41,{pit:.10}):S(HX*2+3.5,10,50,31.5,{pit:.10,yaw:.12})}
 function fly(b,s){Object.assign(from,cam);Object.assign(to,shot(b));ct=0;cl=calm||!s?.001:s}
 /* ---------- the story ---------- */
@@ -176,7 +176,7 @@ const proj=p=>{const c=[0,1,2,3].map(r=>VP[r]*p[0]+VP[4+r]*p[1]+VP[8+r]*p[2]+VP[
 function overlay(){document.querySelectorAll(".hit").forEach((h,i)=>{const p=SPOT[i],a=proj([p[0]-5.2,p[1]+17,p[2]+3]),b=proj([p[0]+5.2,p[1]-5,p[2]+7]);h.style.transform=`translate(${a[0]}px,${a[1]}px)`;h.style.width=b[0]-a[0]+"px";h.style.height=b[1]-a[1]+"px"})}
 /* ---------- a frame. When nothing moves, many slightly different photographs are averaged into one ---------- */
 const MOST=72;
-function step(dt){time+=dt;let m=false;if(ct<1){ct=Math.min(1,ct+dt/cl);const e=ease(ease(ct));for(const k in cam)cam[k]=from[k]+(to[k]-from[k])*e;m=true}if(anim){const a=anim;a.t+=dt/a.s;if(a.t>=1){anim=null;a.end()}else a.f(a.t);m=true}
+function step(dt){time+=dt;let m=false;if(ct<1){ct=Math.min(1,ct+dt/cl);const e=ease(ease(ct));for(const k in cam)cam[k]=ct<1?from[k]+(to[k]-from[k])*e:to[k];m=true}if(anim){const a=anim;a.t+=dt/a.s;if(a.t>=1){anim=null;a.end()}else a.f(a.t);m=true}
  for(let i=0;i<8;i++){const g=beat===2&&hov===i?1.1:0;if(Math.abs(rise[i]-g)>.01){rise[i]=calm?g:rise[i]+(g-rise[i])*(1-Math.exp(-dt*11));m=true}}
  for(let i=0;i<2;i++){const g=mouse[i];if(Math.abs(g-soft[i])>.004){soft[i]+=(g-soft[i])*(1-Math.exp(-dt*4));m=true}}return m}
 function stock(){for(const b of[...ALL,GLASS])b.k=0;put(WALL,0,0,0);put(WOOD,0,0,0);const lab=(x,y,k,s=1)=>{put(FRAME,x,y-2.62,8.55,{s:[s,1,1]});put(CARD,x,y-2.62,8.64,{s:[s,1,1],slot:k})};
